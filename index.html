@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>نرم‌افزار مدیریت مسابقات ورزشی کاکلی</title>
-    <meta name="description" content="نرم‌افزار جامع مدیریت مسابقات ورزشی کاکلی - نسخه اختصاصی فوتسال. مدیریت افراد، باشگاه‌ها، تیم‌ها، مسابقات و منشی الکترونیک زنده.">
+    <meta name="description" content="نرم‌افزار جامع مدیریت مسابقات ورزشی کاکلی - نسخه 3.0.0 (فوتسال + والیبال). مدیریت افراد، باشگاه‌ها، تیم‌ها، مسابقات و منشی الکترونیک زنده.">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -45,6 +45,16 @@
             border-radius: 20px;
             font-size: 0.9em;
             margin-top: 10px;
+        }
+        .header .version-new {
+            display: inline-block;
+            background: #22c55e;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+            margin-right: 8px;
         }
         .section {
             margin-bottom: 30px;
@@ -112,11 +122,47 @@
         .download-btn.secondary:hover {
             background: #2563eb;
         }
+        .download-btn.v2 {
+            background: #64748b;
+        }
+        .download-btn.v2:hover {
+            background: #475569;
+        }
         .download-info {
             font-size: 0.85em;
             color: #64748b;
             text-align: center;
             margin-top: 5px;
+        }
+        .version-badge {
+            display: inline-block;
+            background: #22c55e;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        .version-badge-old {
+            display: inline-block;
+            background: #64748b;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        .version-divider {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9em;
+            margin: 20px 0 10px 0;
+            padding: 8px;
+            background: #1e293b;
+            border-radius: 8px;
+            border: 1px dashed #334155;
         }
         .requirements {
             background: #0f172a;
@@ -161,8 +207,6 @@
         .contact a:hover {
             text-decoration: underline;
         }
-
-        /* ---------- Related Tools ---------- */
         .related-tools {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -202,12 +246,31 @@
             font-weight: bold;
             font-size: 0.9em;
         }
-
         .footer {
             text-align: center;
             font-size: 0.85em;
             color: #475569;
             margin-top: 20px;
+        }
+        .changelog {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 1px solid #334155;
+        }
+        .changelog h3 {
+            color: #22c55e;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .changelog ul {
+            padding-right: 20px;
+        }
+        .changelog li {
+            color: #cbd5e1;
+            font-size: 0.9em;
+            margin-bottom: 5px;
         }
         @media (max-width: 600px) {
             .container { padding: 20px 15px; }
@@ -222,13 +285,52 @@
         <div class="header">
             <h1>🏆 نرم‌افزار مدیریت مسابقات ورزشی کاکلی</h1>
             <p class="subtitle">Kakoli Sports Competition Manager</p>
-            <span class="version">نسخه 2.0.0 - اختصاصی فوتسال</span>
+            <span class="version-new">نسخه 3.0.0 - فوتسال + والیبال</span>
+            <span class="version">نسخه 2.0.0 - فوتسال</span>
         </div>
 
         <div class="section">
             <h2>معرفی نرم‌افزار</h2>
             <p>نرم‌افزار مدیریت مسابقات ورزشی کاکلی یک سیستم جامع و کاربرپسند برای مدیریت تمامی جوانب برگزاری مسابقات ورزشی است. این نرم‌افزار با هدف ساده‌سازی فرآیندهای ثبت‌نام، برنامه‌ریزی، اجرا و گزارش‌گیری مسابقات طراحی شده است.</p>
-            <p>نسخه فعلی به صورت اختصاصی برای برگزاری مسابقات <strong>فوتسال</strong> طراحی شده و در آینده رشته‌های دیگر نیز اضافه خواهد شد.</p>
+            <p><strong>نسخه 3.0.0</strong> با پشتیبانی از دو رشته ورزشی <strong>فوتسال</strong> و <strong>والیبال</strong> ارائه شده است. نسخه‌های قبلی (2.0.0) نیز همچنان برای دانلود در دسترس هستند.</p>
+        </div>
+
+        <!-- ==================== تغییرات نسخه 3.0.0 ==================== -->
+        <div class="section">
+            <h2>🆕 تغییرات نسخه 3.0.0</h2>
+            <div class="changelog">
+                <h3>✨ رشته ورزشی والیبال اضافه شد</h3>
+                <ul>
+                    <li>مدیریت تیم‌های والیبال با ۱۴ بازیکن (۱۲ بازیکن معمولی + ۲ لیبرو)</li>
+                    <li>منشی الکترونیک والیبال: ثبت امتیاز، چرخش خودکار بازیکنان، سرویس</li>
+                    <li>مدیریت لیبرو: ورود، خروج، جابجایی با لیبرو دوم (طبق قوانین FIVB)</li>
+                    <li>تعویض عادی و استثنایی با اعمال محدودیت‌های کامل قانونی</li>
+                    <li>کارت‌ها: زرد (اخطار)، قرمز (جریمه)، اخراج (تا پایان ست)، محرومیت (تا پایان مسابقه)</li>
+                    <li>تایم‌اوت عادی و فنی (خودکار در امتیاز ۸ و ۱۶)</li>
+                    <li>درخواست نامناسب و جریمه تأخیر</li>
+                    <li>تیم ناقص و انصراف کامل (۳-۰)</li>
+                    <li>اعتراض کاپیتان و وقفه طولانی</li>
+                    <li>چراغ‌های رالی و نمایش زنده امتیاز</li>
+                    <li>ثبت زمان شروع و پایان هر ست</li>
+                </ul>
+                <h3 style="margin-top: 15px;">📊 گزارشات والیبال</h3>
+                <ul>
+                    <li>گزارش PDF برگه منشی والیبال (۵ صفحه، مطابق فرمت فدراسیون)</li>
+                    <li>گزارش PDF کنترل لیبرو</li>
+                    <li>گزارش Excel کامل (۴ شیت: مشخصات، ست‌ها، لیبرو، لاگ)</li>
+                    <li>لاگ کامل رویدادها با فیلتر (PDF/Excel)</li>
+                </ul>
+                <h3 style="margin-top: 15px;">🔄 بهبودها</h3>
+                <ul>
+                    <li>مهاجرت خودکار دیتابیس از نسخه ۲ به ۳ (حفظ داده‌های قبلی)</li>
+                    <li>پشتیبان‌گیری خودکار قبل از مهاجرت</li>
+                    <li>گزینه شروع از صفر (پاک کردن دیتابیس قدیمی)</li>
+                    <li>پنل‌های کناری مدرن با قابلیت Pin و Auto-Hide</li>
+                    <li>پنجره لاگ کامل با فیلتر و خروجی PDF/Excel</li>
+                    <li>منوی کلیک راست روی بازیکنان (تعویض، کارت، لیبرو)</li>
+                    <li>نمایش زمان و تاریخ شمسی در اسکوربورد</li>
+                </ul>
+            </div>
         </div>
 
         <div class="section">
@@ -243,8 +345,8 @@
                     <p>مدیریت باشگاه‌ها، ارکان و تیم‌های زیرمجموعه</p>
                 </div>
                 <div class="feature-card">
-                    <h3>⚽ مدیریت تیم‌ها</h3>
-                    <p>ثبت تیم‌ها، اعضا، کادر فنی و شماره پیراهن بازیکنان</p>
+                    <h3>⚽🏐 مدیریت تیم‌ها</h3>
+                    <p>ثبت تیم‌های فوتسال و والیبال، اعضا، کادر فنی و شماره پیراهن بازیکنان</p>
                 </div>
                 <div class="feature-card">
                     <h3>🏆 مدیریت مسابقات</h3>
@@ -252,11 +354,11 @@
                 </div>
                 <div class="feature-card">
                     <h3>📝 منشی الکترونیک</h3>
-                    <p>ثبت زنده رویدادهای مسابقه: گل، کارت، خطا، تایم‌اوت و ضربات پنالتی</p>
+                    <p>ثبت زنده رویدادهای فوتسال و والیبال (گل، امتیاز، کارت، تعویض، لیبرو، ...)</p>
                 </div>
                 <div class="feature-card">
                     <h3>📊 گزارشات و آمار</h3>
-                    <p>صدور آیدی کارت، آلبوم تیم، گزارش مسابقات و خروجی PDF</p>
+                    <p>صدور آیدی کارت، آلبوم تیم، گزارش مسابقات، برگه منشی، کنترل لیبرو و خروجی PDF/Excel</p>
                 </div>
                 <div class="feature-card">
                     <h3>💾 ورود و خروجی داده</h3>
@@ -269,16 +371,17 @@
             </div>
         </div>
 
+        <!-- ==================== دانلود نسخه 3.0.0 ==================== -->
         <div class="section">
-            <h2>دانلود نرم‌افزار</h2>
+            <h2>⬇️ دانلود نسخه 3.0.0 (جدید)</h2>
             <div class="download-box">
-                <a href="https://github.com/mehdikakoli/Kakoli-SCM/releases/download/v2.0.0/Kakoli.SCM_websetup.rar" class="download-btn">
-                    ⬇️ دانلود نسخه وب‌سایت (حدود ۵۰ مگابایت)
+                <a href="https://github.com/mehdikakoli/Kakoli-SCM/releases/download/v3.0.0/Kakoli.SCM_websetup.v3.0.0.rar" class="download-btn">
+                    ⬇️ دانلود نسخه 3.0.0 (وب‌سایت - حدود ۵۰ مگابایت)
                 </a>
                 <p class="download-info">نصب‌کننده کوچک - پیش‌نیازها به صورت خودکار دانلود می‌شوند</p>
 
-                <a href="https://github.com/mehdikakoli/Kakoli-SCM/releases/download/v2.0.0/Kakoli.SCM_offlinesetup.rar" class="download-btn secondary" style="margin-top: 15px;">
-                    ⬇️ دانلود نسخه کامل (حدود ۲۶۰ مگابایت)
+                <a href="https://github.com/mehdikakoli/Kakoli-SCM/releases/download/v3.0.0/Kakoli.SCM_offlinesetup.v3.0.0.rar" class="download-btn secondary" style="margin-top: 15px;">
+                    ⬇️ دانلود نسخه 3.0.0 (کامل - حدود ۲۶۰ مگابایت)
                 </a>
                 <p class="download-info">شامل تمام پیش‌نیازها - مناسب برای نصب آفلاین</p>
 
@@ -292,12 +395,35 @@
             </div>
         </div>
 
+        <!-- ==================== دانلود نسخه 2.0.0 ==================== -->
+        <div class="section">
+            <h2>📦 دانلود نسخه 2.0.0 (نسخه قبلی)</h2>
+            <div class="download-box">
+                <div class="version-divider">
+                    <span class="version-badge-old">نسخه 2.0.0</span> اختصاصی فوتسال - برای کاربرانی که به نسخه جدید نیاز ندارند
+                </div>
+                <a href="https://github.com/mehdikakoli/Kakoli-SCM/releases/download/v2.0.0/Kakoli.SCM_websetup.rar" class="download-btn v2">
+                    ⬇️ دانلود نسخه 2.0.0 (وب‌سایت - حدود ۵۰ مگابایت)
+                </a>
+                <p class="download-info">نصب‌کننده کوچک - پیش‌نیازها به صورت خودکار دانلود می‌شوند</p>
+
+                <a href="https://github.com/mehdikakoli/Kakoli-SCM/releases/download/v2.0.0/Kakoli.SCM_offlinesetup.rar" class="download-btn v2" style="margin-top: 15px;">
+                    ⬇️ دانلود نسخه 2.0.0 (کامل - حدود ۲۶۰ مگابایت)
+                </a>
+                <p class="download-info">شامل تمام پیش‌نیازها - مناسب برای نصب آفلاین</p>
+
+                <div class="warning-box">
+                    <p>⚠️ <strong>توجه:</strong> نسخه 2.0.0 فقط از رشته <strong>فوتسال</strong> پشتیبانی می‌کند. برای استفاده از والیبال، نسخه 3.0.0 را دانلود کنید.</p>
+                </div>
+            </div>
+        </div>
+
         <div class="section">
             <h2>نیازمندی‌های سیستم</h2>
             <div class="requirements">
                 <table>
-                    <tr><td>سیستم عامل</td><td>Windows 7 یا بالاتر</td></tr>
-                    <tr><td>NET Framework</td><td>4.8 یا بالاتر</td></tr>
+                    <tr><td>سیستم عامل</td><td>Windows 7 یا بالاتر (برای نسخه 3.0.0: Windows 10 نسخه 21H2 یا بالاتر)</td></tr>
+                    <tr><td>NET Framework</td><td>4.8 یا بالاتر (برای نسخه 3.0.0: 4.8.1)</td></tr>
                     <tr><td>SQL Server</td><td>LocalDB 2016 یا بالاتر</td></tr>
                     <tr><td>حافظه RAM</td><td>حداقل 2 GB</td></tr>
                     <tr><td>فضای دیسک</td><td>حداقل 500 MB</td></tr>
